@@ -50,3 +50,6 @@ package/
 .claude
 .mimocode
 .workbuddy
+
+# 本地临时日志
+*.log
