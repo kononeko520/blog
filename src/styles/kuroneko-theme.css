@@ -1,0 +1,77 @@
+/* ============================================================================
+   黑猫 / Kuroneko 主题层
+   以《我的妹妹哪有这么可爱！》五更琉璃（黑猫）为原型的深色主题。
+   配色取自她的紫瞳（#b18cff）、黑发（#0b0912）、哥特裙装与夜魔女王的夜色。
+   本文件只做氛围点缀，基础配色请见 src/styles/variables.styl。
+   ============================================================================ */
+
+/* 夜色：紫瞳与月晕在页面底色上晕开，让纯色背景不再是死黑 */
+html.dark {
+  background-image:
+    radial-gradient(1180px 660px at 6% -12%, rgba(139, 92, 246, 0.2), transparent 62%),
+    radial-gradient(880px 520px at 104% 2%, rgba(214, 74, 176, 0.1), transparent 58%),
+    radial-gradient(820px 620px at 52% 118%, rgba(84, 48, 160, 0.16), transparent 66%);
+  background-repeat: no-repeat;
+}
+
+/* 昼：薰衣草色的晨雾，避免亮色模式变回普通的白 */
+html:not(.dark) {
+  background-image: radial-gradient(1080px 620px at 8% -14%, rgba(138, 92, 247, 0.12), transparent 60%);
+  background-repeat: no-repeat;
+}
+
+/* 首页大标题：紫瞳似的柔光，像夜色里亮起的霓虹 */
+html.dark .banner-title {
+  text-shadow:
+    0 0 26px rgba(177, 140, 255, 0.35),
+    0 0 60px rgba(120, 70, 220, 0.25);
+}
+
+html:not(.dark) .banner-title {
+  text-shadow: 0 0 26px rgba(138, 92, 247, 0.2);
+}
+
+/* 卡片悬浮：黑猫掠过时留下的一圈紫色轮廓 */
+html.dark .card-base {
+  transition:
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 150ms ease;
+}
+
+html.dark .card-base:hover {
+  box-shadow:
+    0 0 0 1px rgba(177, 140, 255, 0.22),
+    0 14px 38px -18px rgba(88, 44, 170, 0.65);
+}
+
+/* 页脚的黑猫签名 */
+.neko-footer {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--content-meta);
+}
+
+.neko-footer .neko-moon {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 9999px;
+  background: var(--primary);
+  box-shadow: 0 0 10px var(--neko-violet-soft);
+}
+
+/* 导航栏标题：跟随紫瞳的高光 */
+#navbar .navbar-title:hover,
+#navbar .navbar-title:focus-visible {
+  color: var(--primary);
+}
+
+/* 尊重减少动态效果的系统设置 */
+@media (prefers-reduced-motion: reduce) {
+  html.dark .card-base {
+    transition: none;
+  }
+}

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Kuroneko">
+  <defs>
+    <linearGradient id="rim-light" x1="120" y1="70" x2="404" y2="448" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b18cff"/>
+      <stop offset="1" stop-color="#5b3a9e"/>
+    </linearGradient>
+    <radialGradient id="eye-light" cx="0.42" cy="0.35" r="0.75">
+      <stop offset="0" stop-color="#f3ebff"/>
+      <stop offset="0.45" stop-color="#a97cff"/>
+      <stop offset="1" stop-color="#5b34b8"/>
+    </radialGradient>
+  </defs>
+  <path d="M256 70c-50 0-96 23-126 63L86 72c-9-11-24-8-28 6l-16 116c-8 96 42 202 214 216 172-14 222-120 214-216L454 78c-4-14-19-17-28-6l-44 61c-30-40-76-63-126-63Z"
+        fill="#241a38" stroke="url(#rim-light)" stroke-width="8" stroke-linejoin="round"/>
+  <ellipse cx="196" cy="268" rx="27" ry="36" transform="rotate(-10 196 268)" fill="url(#eye-light)"/>
+  <ellipse cx="316" cy="268" rx="27" ry="36" transform="rotate(10 316 268)" fill="url(#eye-light)"/>
+  <circle cx="186" cy="254" r="7" fill="#ffffff" opacity="0.92"/>
+  <circle cx="306" cy="254" r="7" fill="#ffffff" opacity="0.92"/>
+  <path d="M256 310l12 9-12 10-12-10Z" fill="#8a63d4"/>
+  <path d="M256 329c0 12-12 18-24 14M256 329c0 12 12 18 24 14" fill="none" stroke="#8a63d4" stroke-width="4.4" stroke-linecap="round"/>
+  <g stroke="#6c569e" stroke-width="4" stroke-linecap="round" opacity="0.75">
+    <path d="M122 300 64 292M124 324 68 332M132 346 82 364"/>
+    <path d="M390 300 448 292M388 324 444 332M380 346 430 364"/>
+  </g>
+</svg>
