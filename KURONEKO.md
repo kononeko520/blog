@@ -8,9 +8,9 @@
 
 ![黑猫主题首页（暗色）](docs/kuroneko/home-dark.png)
 
-| 亮色（昼） | 文章页 | 移动端 |
+| 番剧板块 | 亮色（昼） | 移动端 |
 | --- | --- | --- |
-| ![亮色首页](docs/kuroneko/home-light.png) | ![文章页](docs/kuroneko/post-dark.png) | ![移动端](docs/kuroneko/mobile-dark.png) |
+| ![番剧板块](docs/kuroneko/anime-dark.png) | ![亮色番剧](docs/kuroneko/anime-light.png) | ![移动端](docs/kuroneko/mobile-dark.png) |
 
 
 ## 配色
@@ -41,11 +41,20 @@
 | `src/content/spec/about.md` | 关于页改为黑猫主题的介绍 |
 | `src/components/layout/Navbar.astro` | 给导航栏标题加 `navbar-title` 类，供悬浮高光使用 |
 | `src/assets/images/logo/kuroneko-*.png` | 导航栏 Logo（亮 / 暗两版） |
-| `src/assets/images/kuroneko-avatar.png` | 侧栏头像 |
+| `src/assets/images/kuroneko-avatar.webp` | 侧栏头像（黑猫同人插画） |
 | `src/assets/images/kuroneko-banner-*.png` | 横幅夜景插画（桌面 / 移动） |
 | `public/favicon/kuroneko-*.png` | 站点图标 |
+| `src/pages/anime.astro` | 番剧板块页面 `/anime/` |
+| `src/config/animeConfig.ts` | 番剧条目数据（在看 / 看完 / 想看 / 搁置） |
+| `src/config/navBarConfig.ts` | 导航栏新增「番剧」入口 |
+| `src/components/layout/PostPage.astro` | 无文章时的空状态提示 |
+| `docs/写作与维护.md` | 写文章、维护番剧的操作说明 |
 
 插画与图标由 `src/assets/images/**/*.svg` 与 `public/favicon/kuroneko.svg` 用脚本栅格化而来，源文件保留在 `scripts/kuroneko/` 旁边，可用 `node scripts/kuroneko/make-assets.mjs` 重新生成。
+
+## 番剧板块
+
+`/anime/` 是一个纯本地的番剧清单，不依赖外部 API：只要编辑 `src/config/animeConfig.ts` 的 `items`，填 `title`、`year`、`episodes`、`status`（`watching` / `completed` / `planned` / `paused`）、`rating`、`tags`、`comment`，页面会按状态自动分组。`cover` 可省略，省略时用标题首字生成紫色占位图。
 
 ## 继续调整
 

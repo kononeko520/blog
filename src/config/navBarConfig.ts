@@ -36,6 +36,13 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 		],
 	});
 
+	// 番剧板块
+	links.push({
+		name: "番剧",
+		url: "/anime/",
+		icon: "material-symbols:movie",
+	});
+
 	//社交及其子菜单
 	links.push({
 		name: "社交",

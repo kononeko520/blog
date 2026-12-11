@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import { Icon } from "astro-icon/components";
 import { getPostUrlBySlug } from "@utils/url-utils";
 import PostCard from "@/components/layout/PostCard.astro";
 import { siteConfig } from "@/config";
@@ -58,6 +59,25 @@ const coverPositionClass =
         style={`animation-delay: calc(var(--content-delay) + ${delay++ * interval}ms);`}
       />
     ))
+  }
+  {
+    page.data.length === 0 && (
+      <div class="w-full rounded-xl border border-dashed border-(--line-divider) px-6 py-14 text-center">
+        <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-(--btn-regular-bg)">
+          <Icon
+            name="material-symbols:ink-pen"
+            class="text-2xl text-(--btn-content)"
+          />
+        </div>
+        <p class="text-base font-bold text-black/80 dark:text-white/80">
+          这里还没有文章
+        </p>
+        <p class="mx-auto mt-2 max-w-md text-sm leading-relaxed text-(--content-meta)">
+          在 <code class="text-(--primary)">src/content/posts</code> 里新建一个 Markdown 文件，
+          写下第一篇之后，它就会出现在这里。
+        </p>
+      </div>
+    )
   }
 </div>
 
