@@ -4,7 +4,8 @@
  * 想增删条目，只改这个文件即可：
  * - 复制一条 { ... } 加到 items 里
  * - status 只能是 "watching" | "completed" | "planned" | "paused"
- * - cover 可以填图片地址（public 下的 / 开头路径，或完整 URL），不填会自动用标题首字生成占位图
+ * - cover 是封面图：把图片放到 public/assets/images/anime/，这里写 /assets/images/anime/xxx.webp
+ * - link 是点击卡片跳转的地址，填对应的 Bangumi 条目页，例如 https://bgm.tv/subject/5436
  */
 export type AnimeStatus = "watching" | "completed" | "planned" | "paused";
 
@@ -13,7 +14,7 @@ export interface AnimeItem {
 	title: string;
 	/** 原名，可省略 */
 	originalTitle?: string;
-	/** 封面图地址，可省略 */
+	/** 封面图地址（必填，放 public/assets/images/anime/ 下） */
 	cover?: string;
 	/** 年份 */
 	year?: number;
@@ -29,6 +30,8 @@ export interface AnimeItem {
 	tags?: string[];
 	/** 一句话短评，可省略 */
 	comment?: string;
+	/** Bangumi 条目地址，点击卡片跳转 */
+	link?: string;
 }
 
 export interface AnimeSection {
@@ -59,6 +62,7 @@ export const animePageConfig: {
 		{
 			title: "我的妹妹哪有这么可爱！",
 			originalTitle: "俺の妹がこんなに可愛いわけがない",
+			cover: "/assets/images/anime/onii-chan-s1.webp",
 			year: 2010,
 			episodes: "全 12 话",
 			status: "completed",
@@ -67,10 +71,12 @@ export const animePageConfig: {
 			tags: ["日常", "喜剧", "中二病"],
 			comment:
 				"黑猫第一次登场：紫瞳、猫耳与中二病的开始，也是这个博客主题的原点。",
+			link: "https://bgm.tv/subject/5436",
 		},
 		{
 			title: "我的妹妹哪有这么可爱。",
 			originalTitle: "俺の妹がこんなに可愛いわけがない。",
+			cover: "/assets/images/anime/onii-chan-s2.webp",
 			year: 2013,
 			episodes: "全 13 话",
 			status: "completed",
@@ -78,28 +84,33 @@ export const animePageConfig: {
 			studio: "AIC Build",
 			tags: ["日常", "喜剧", "中二病"],
 			comment: "第二季，黑猫的剧场全开。比起结局，更喜欢她站在舞台上的样子。",
+			link: "https://bgm.tv/subject/37898",
 		},
 		{
 			title: "魔法少女小圆",
 			originalTitle: "魔法少女まどか☆マギカ",
+			cover: "/assets/images/anime/madoka.webp",
 			year: 2011,
 			episodes: "全 12 话",
 			status: "planned",
-			rating: 9.3,
+			rating: 8.6,
 			studio: "SHAFT",
 			tags: ["奇幻", "致郁", "经典"],
 			comment: "据说看完会改变对「魔法少女」四个字的理解，紫瞳与夜色很配。",
+			link: "https://bgm.tv/subject/9717",
 		},
 		{
 			title: "命运石之门",
 			originalTitle: "STEINS;GATE",
+			cover: "/assets/images/anime/steins-gate.webp",
 			year: 2011,
 			episodes: "全 24 话",
 			status: "planned",
-			rating: 9.3,
+			rating: 8.8,
 			studio: "White Fox",
 			tags: ["科幻", "悬疑", "经典"],
 			comment: "时间线收束的浪漫，留到某个安静的深夜一口气看完。",
+			link: "https://bgm.tv/subject/10380",
 		},
 	],
 };

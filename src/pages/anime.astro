@@ -67,23 +67,23 @@ function byStatus(status: AnimeStatus): AnimeItem[] {
 					</div>
 
 					{list.length > 0 ? (
-						<div class="grid gap-4 sm:grid-cols-2 2xl:grid-cols-3">
+						<div class="grid gap-4 md:grid-cols-2">
 							{list.map((item) => (
-								<article class="group flex gap-3 rounded-xl border border-(--line-divider) bg-(--btn-card-bg-hover) p-3 transition hover:border-(--primary)/45 hover:shadow-[0_12px_30px_-18px_rgba(88,44,170,0.6)]">
-									<div class="relative h-28 w-20 shrink-0 overflow-hidden rounded-lg border border-(--line-divider)">
-										{item.cover ? (
+								<a
+									href={item.link}
+									target="_blank"
+									rel="noopener noreferrer"
+									aria-label={`${item.title}（Bangumi）`}
+									class="group flex gap-4 rounded-xl border border-(--line-divider) bg-(--btn-card-bg-hover) p-3 transition hover:border-(--primary)/45 hover:shadow-[0_12px_30px_-18px_rgba(88,44,170,0.65)]"
+								>
+									<div class="relative h-36 w-24 shrink-0 overflow-hidden rounded-lg border border-(--line-divider) bg-(--btn-regular-bg)">
+										{item.cover && (
 											<img
 												src={item.cover}
 												alt={item.title}
 												loading="lazy"
 												class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
 											/>
-										) : (
-											<div class="flex h-full w-full items-center justify-center bg-linear-to-br from-violet-500/25 via-fuchsia-500/10 to-transparent">
-												<span class="text-2xl font-black text-(--primary)/70">
-													{item.title.slice(0, 1)}
-												</span>
-											</div>
 										)}
 										<span
 											class:list={[
@@ -95,13 +95,13 @@ function byStatus(status: AnimeStatus): AnimeItem[] {
 										</span>
 									</div>
 
-									<div class="min-w-0 flex-1">
+									<div class="flex min-w-0 flex-1 flex-col py-0.5">
 										<div class="flex items-start justify-between gap-2">
-											<h4 class="min-w-0 truncate font-bold text-black/90 transition group-hover:text-(--primary) dark:text-white/90">
+											<h4 class="line-clamp-2 min-w-0 text-sm font-bold leading-snug text-black/90 transition group-hover:text-(--primary) dark:text-white/90">
 												{item.title}
 											</h4>
 											{typeof item.rating === "number" && (
-												<span class="shrink-0 text-sm font-black text-(--primary)">
+												<span class="shrink-0 text-base font-black text-(--primary)">
 													{item.rating.toFixed(1)}
 												</span>
 											)}
@@ -134,8 +134,16 @@ function byStatus(status: AnimeStatus): AnimeItem[] {
 												))}
 											</div>
 										)}
+
+										<span class="mt-auto inline-flex items-center gap-1 pt-2 text-[11px] font-medium text-(--primary)">
+											Bangumi
+											<Icon
+												name="fa7-solid:arrow-up-right-from-square"
+												class="text-[9px]"
+											/>
+										</span>
 									</div>
-								</article>
+								</a>
 							))}
 						</div>
 					) : (

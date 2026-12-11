@@ -24,5 +24,9 @@
   "src:assets/images/kuroneko-banner-desktop.png": "100b1f271e3d150f26",
   "src:assets/images/logo/kuroneko-light.png": "34274f31244c352650",
   "src:assets/images/logo/kuroneko-dark.png": "342b4b29203e281f3d",
-  "src:assets/images/kuroneko-avatar.webp": "5b5e915c567a686789"
+  "src:assets/images/kuroneko-avatar.webp": "5b5e915c567a686789",
+  "public:assets/images/anime/steins-gate.webp": "8284a59d9da87d7d81",
+  "public:assets/images/anime/onii-chan-s2.webp": "ebe1d1ddd9dcb4b4ad",
+  "public:assets/images/anime/onii-chan-s1.webp": "d7ddc6eaecdbc1bcb7",
+  "public:assets/images/anime/madoka.webp": "bdc0cad2d5c8e1c8be"
 }
