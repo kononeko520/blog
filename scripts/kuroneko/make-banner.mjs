@@ -98,7 +98,7 @@ function catOnRoof({ x, y, s, flip = 1 }) {
 function makeSvg({ width, height, horizon, moon, seed, cat }) {
 	const w = width;
 	const h = height;
-	return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
+	return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="Kuroneko"><title>黑猫 · 夜色横幅</title>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0.2" y2="1">
       <stop offset="0" stop-color="#070510"/>

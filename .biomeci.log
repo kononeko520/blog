@@ -1,0 +1,39 @@
+[0m]8;;file://D:\blog\biome.json\D:\blog\biome.json]8;;\[0m[0m:[0m[0m2[0m[0m:[0m[0m14[0m[0m [0m[0mdeserialize[0m[0m [0m[0m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[0m
+
+[0m[0m  [0m[0m[1m[36mi[0m[0m [0m[0m[33mThe configuration schema version does not match the CLI version 2.6.8[0m[0m
+[0m[0m  [0m[0m
+[0m[0m  [0m[0m  [0m[0m[1m1 │ [0m[0m{[0m[0m
+[0m[0m  [0m[0m[1m[31m>[0m[0m [0m[0m[1m2 │ [0m[0m [0m[0m [0m[0m"[0m[0m$[0m[0ms[0m[0mc[0m[0mh[0m[0me[0m[0mm[0m[0ma[0m[0m"[0m[0m:[0m[0m [0m[0m"[0m[0mh[0m[0mt[0m[0mt[0m[0mp[0m[0ms[0m[0m:[0m[0m/[0m[0m/[0m[0mb[0m[0mi[0m[0mo[0m[0mm[0m[0me[0m[0mj[0m[0ms[0m[0m.[0m[0md[0m[0me[0m[0mv[0m[0m/[0m[0ms[0m[0mc[0m[0mh[0m[0me[0m[0mm[0m[0ma[0m[0ms[0m[0m/[0m[0m2[0m[0m.[0m[0m6[0m[0m.[0m[0m3[0m[0m/[0m[0ms[0m[0mc[0m[0mh[0m[0me[0m[0mm[0m[0ma[0m[0m.[0m[0mj[0m[0ms[0m[0mo[0m[0mn[0m[0m"[0m[0m,[0m[0m
+[0m[0m  [0m[0m [0m[0m[1m   │ [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m[1m[31m^[0m[0m[1m[31m^[0m[0m[1m[31m^[0m[0m[1m[31m^[0m[0m[1m[31m^[0m[0m[1m[31m^[0m[0m[1m[31m^[0m[0m[1m[31m^[0m[0m[1m[31m^[0m[0m[1m[31m^[0m[0m[1m[31m^[0m[0m[1m[31m^[0m[0m[1m[31m^[0m[0m[1m[31m^[0m[0m[1m[31m^[0m[0m[1m[31m^[0m[0m[1m[31m^[0m[0m[1m[31m^[0m[0m[1m[31m^[0m[0m[1m[31m^[0m[0m[1m[31m^[0m[0m[1m[31m^[0m[0m[1m[31m^[0m[0m[1m[31m^[0m[0m[1m[31m^[0m[0m[1m[31m^[0m[0m[1m[31m^[0m[0m[1m[31m^[0m[0m[1m[31m^[0m[0m[1m[31m^[0m[0m[1m[31m^[0m[0m[1m[31m^[0m[0m[1m[31m^[0m[0m[1m[31m^[0m[0m[1m[31m^[0m[0m[1m[31m^[0m[0m[1m[31m^[0m[0m[1m[31m^[0m[0m[1m[31m^[0m[0m[1m[31m^[0m[0m[1m[31m^[0m[0m[1m[31m^[0m[0m[1m[31m^[0m[0m[1m[31m^[0m[0m[1m[31m^[0m[0m[1m[31m^[0m[0m[1m[31m^[0m[0m
+[0m[0m  [0m[0m  [0m[0m[1m3 │ [0m[0m [0m[0m [0m[0m"[0m[0mv[0m[0mc[0m[0ms[0m[0m"[0m[0m:[0m[0m [0m[0m{[0m[0m
+[0m[0m  [0m[0m  [0m[0m[1m4 │ [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m"[0m[0me[0m[0mn[0m[0ma[0m[0mb[0m[0ml[0m[0me[0m[0md[0m[0m"[0m[0m:[0m[0m [0m[0mf[0m[0ma[0m[0ml[0m[0ms[0m[0me[0m[0m,[0m[0m
+[0m[0m  [0m[0m
+[0m[0m  [0m[0m[1m[36mi[0m[0m [0m[0m[36m  Expected:                     2.6.8
+[0m[0m  [0m[0m  [0m[0m[36m  Found:                        2.6.3
+[0m[0m  [0m[0m
+[0m[0m  [0m[0m
+[0m[0m  [0m[0m[1m[36mi[0m[0m [0m[0m[36mRun the command [0m[0m[1m[36mbiome migrate[0m[0m[36m to migrate the configuration file.[0m[0m
+[0m[0m  [0m[0m
+[0m
+[0mreporter/violations[0m[0m [0m[0m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[0m
+
+[0m[0m  [0m[0m[1m[36mi[0m[0m [0m[0m[36mSome lint rules or assist actions reported some violations.[0m[0m
+[0m[0m  [0m[0m
+[0m[0m  [0m[0m[1m[36mi[0m[0m [0m[0m[36mThe following files have violations:[0m[0m
+[0m[0m  [0m[0m
+[0m[0m  [0m[0m- [0m[0m]8;;file://D:\blog\src\assets\images\kuroneko-banner-desktop.svg\src\assets\images\kuroneko-banner-desktop.svg]8;;\[0m[0m ([0m[0m[31m1 error[0m[0m)[0m[0m
+[0m[0m  [0m[0m- [0m[0m]8;;file://D:\blog\src\assets\images\kuroneko-banner-mobile.svg\src\assets\images\kuroneko-banner-mobile.svg]8;;\[0m[0m ([0m[0m[31m1 error[0m[0m)[0m[0m
+[0m[0m  [0m[0m
+[0m[0m  [0m[0m[1m[36mi[0m[0m [0m[0m[36mThe following lint rules have violations:[0m[0m
+[0m[0m  [0m[0m
+[0m[0m  [0m[0mRule Name[0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0mDiagnostics[0m[0m
+[0m[0m  [0m[0m
+[0m[0m  [0m[0m[1mlint/a11y/noSvgWithoutTitle[0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m [0m[0m2 ([0m[0m[31m2 errors[0m[0m)[0m[0m
+[0m
+[0m[36mChecked 309 files in 204[0m[0m[2m[36mms[0m[0m[36m.[0m[0m[36m No fixes applied.[0m[0m
+[0m[0m[31mFound [0m[0m[31m2[0m[0m[31m errors.[0m
+[0mci[0m[0m [0m[0m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[0m
+
+[0m[0m  [0m[0m[1m[31m×[0m[0m [0m[0m[31mSome [0m[0m[1m[31merrors[0m[0m[31m were emitted while [0m[0m[1m[31mrunning checks[0m[0m[31m.[0m[0m
+[0m[0m  [0m[0m
+[0m
