@@ -1,0 +1,5 @@
+﻿User-agent: *
+Allow: /
+
+Sitemap: https://blog.heimao.ing/sitemap-index.xml
+

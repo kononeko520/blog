@@ -1,0 +1,35 @@
+---
+import Pagination from "@/components/Pagination.astro";
+import PostCard from "@/components/PostCard.astro";
+import Sidebar from "@/components/Sidebar.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getPosts } from "@/utils/posts";
+
+const all = await getPosts();
+const perPage = 10;
+const totalPages = Math.max(1, Math.ceil(all.length / perPage));
+const posts = all.slice(0, perPage);
+---
+
+<BaseLayout>
+	<div class="layout">
+		<div class="content">
+			{
+				posts.length > 0 ? (
+					<ul class="post-list">
+						{posts.map((post) => (
+							<PostCard post={post} />
+						))}
+					</ul>
+				) : (
+					<p class="search-empty">
+						还没有文章。在 <code>src/content/posts/</code> 里新建一个 Markdown
+						文件，它就会出现在这里。
+					</p>
+				)
+			}
+			<Pagination current={1} total={totalPages} />
+		</div>
+		<Sidebar posts={all} />
+	</div>
+</BaseLayout>

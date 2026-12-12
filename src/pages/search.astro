@@ -1,42 +1,98 @@
 ---
-import AdvancedSearch from "@components/pages/AdvancedSearch.svelte";
-import I18nKey from "@i18n/i18nKey";
-import { i18n } from "@i18n/translation";
-import MainGridLayout from "@layouts/MainGridLayout.astro";
-import { url } from "@/utils/url-utils";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getPosts, postUrl } from "@/utils/posts";
 
-const title = i18n(I18nKey.search);
-const description = "";
+const posts = await getPosts();
+const items = posts.map((post) => ({
+	title: post.data.title,
+	description: post.data.description,
+	url: postUrl(post),
+	category: post.data.category,
+	tags: post.data.tags,
+}));
 ---
 
-<MainGridLayout title={title} description={description}>
-    <div class="min-h-[80vh]">
-        <AdvancedSearch client:load title={title} description={description} />
-    </div>
-</MainGridLayout>
+<BaseLayout title="搜索">
+	<div class="layout">
+		<div class="content" style="max-width: 760px; margin: 0 auto;">
+			<div class="page-head">
+				<h1>搜索</h1>
+				<p>在 {posts.length} 篇文章里查找标题、标签或分类。</p>
+			</div>
 
-{import.meta.env.PROD && (
-<script is:inline define:vars={{ scriptUrl: url('/pagefind/pagefind.js') }}>
-    if (!window.pagefind) {
-        async function loadPagefind() {
-            const url = scriptUrl.replace(/\/$/, "")
-            try {
-                const response = await fetch(url, { method: 'HEAD' });
-                if (response.status !== 200) {
-                    return;
-                }
-                const pagefind = await import(scriptUrl);
-                await pagefind.options({
-                    "excerptLength": 20
-                });
-                window.pagefind = pagefind;
-                window.dispatchEvent(new Event('pagefindready'));
-            } catch (error) {
-                console.warn("Pagefind script not found or failed to load.");
-                window.dispatchEvent(new Event('pagefindloaderror'));
-            }
-        }
-        loadPagefind();
-    }
+			<label class="search-box">
+				<svg
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					aria-hidden="true"
+				>
+					<circle cx="11" cy="11" r="7"></circle>
+					<path d="m20 20-3.2-3.2"></path>
+				</svg>
+				<input
+					id="search-input"
+					type="search"
+					placeholder="输入关键词…"
+					autocomplete="off"
+					autofocus
+				/>
+			</label>
+
+			<div id="search-results" class="search-results"></div>
+			<p id="search-empty" class="search-empty" hidden>没有找到匹配的文章。</p>
+		</div>
+	</div>
+</BaseLayout>
+
+<script is:inline define:vars={{ items }}>
+	(function () {
+		var input = document.getElementById("search-input");
+		var list = document.getElementById("search-results");
+		var empty = document.getElementById("search-empty");
+		if (!input || !list) return;
+
+		function render(query) {
+			var q = query.trim().toLowerCase();
+			list.innerHTML = "";
+			var matched = items.filter(function (item) {
+				if (!q) return true;
+				return (
+					item.title.toLowerCase().includes(q) ||
+					item.description.toLowerCase().includes(q) ||
+					item.category.toLowerCase().includes(q) ||
+					item.tags.some(function (tag) {
+						return tag.toLowerCase().includes(q);
+					})
+				);
+			});
+
+			matched.slice(0, 30).forEach(function (item) {
+				var link = document.createElement("a");
+				link.className = "search-result";
+				link.href = item.url;
+
+				var title = document.createElement("h3");
+				title.textContent = item.title;
+				link.appendChild(title);
+
+				if (item.description) {
+					var desc = document.createElement("p");
+					desc.textContent = item.description;
+					link.appendChild(desc);
+				}
+
+				list.appendChild(link);
+			});
+
+			if (empty) empty.hidden = matched.length > 0;
+		}
+
+		render("");
+		input.addEventListener("input", function () {
+			render(input.value);
+		});
+	})();
 </script>
-)}

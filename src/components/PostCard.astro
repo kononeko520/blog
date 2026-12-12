@@ -1,0 +1,31 @@
+---
+import type { Post } from "@/utils/posts";
+import { formatDate, postUrl } from "@/utils/posts";
+
+interface Props {
+	post: Post;
+	showImage?: boolean;
+}
+
+const { post, showImage = true } = Astro.props;
+const { title, description, image, category, published } = post.data;
+---
+
+<li class="post-card">
+	{
+		showImage && image && (
+			<a class="post-card-media" href={postUrl(post)} aria-label={title}>
+				<img src={image} alt={title} loading="lazy" width="1200" height="480" />
+			</a>
+		)
+	}
+	<div class="post-card-body">
+		<h2><a href={postUrl(post)}>{title}</a></h2>
+		{description && <p class="desc">{description}</p>}
+		<div class="post-meta">
+			<time datetime={published.toISOString()}>{formatDate(published)}</time>
+			<span aria-hidden="true">·</span>
+			<a href={`/categories/${category}/`}>{category}</a>
+		</div>
+	</div>
+</li>

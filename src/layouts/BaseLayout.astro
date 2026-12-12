@@ -1,0 +1,107 @@
+---
+import Footer from "@/components/Footer.astro";
+import Header from "@/components/Header.astro";
+import { siteConfig } from "@/config";
+import "@/styles/global.css";
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const { title, description = siteConfig.description } = Astro.props;
+const pageTitle = title
+	? `${title} · ${siteConfig.title}`
+	: `${siteConfig.title} · ${siteConfig.author}`;
+const canonical = new URL(Astro.url.pathname, siteConfig.url).href;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{pageTitle}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonical} />
+		<link rel="icon" href="/favicon/kuroneko-32.png" sizes="32x32" />
+		<link rel="apple-touch-icon" href="/favicon/kuroneko-192.png" />
+		<link
+			rel="alternate"
+			type="application/rss+xml"
+			title={siteConfig.title}
+			href="/rss.xml"
+		/>
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={pageTitle} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta name="twitter:card" content="summary" />
+		<script is:inline>
+			(function () {
+				try {
+					var pref = localStorage.getItem("theme") || "system";
+					var dark =
+						pref === "dark" ||
+						(pref === "system" &&
+							window.matchMedia("(prefers-color-scheme: dark)").matches);
+					var root = document.documentElement;
+					root.dataset.theme = dark ? "dark" : "light";
+					root.dataset.themePref = pref;
+				} catch (error) {}
+			})();
+		</script>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<slot />
+		</main>
+		<Footer />
+		<script is:inline>
+			(function () {
+				var root = document.documentElement;
+				var mql = window.matchMedia("(prefers-color-scheme: dark)");
+
+				function apply(pref) {
+					var dark =
+						pref === "dark" || (pref === "system" && mql.matches);
+					root.dataset.theme = dark ? "dark" : "light";
+					root.dataset.themePref = pref;
+					try {
+						localStorage.setItem("theme", pref);
+					} catch (error) {}
+				}
+
+				var toggle = document.getElementById("theme-toggle");
+				if (toggle) {
+					toggle.addEventListener("click", function () {
+						var order = ["system", "light", "dark"];
+						var cur = root.dataset.themePref || "system";
+						var next = order[(order.indexOf(cur) + 1) % order.length];
+						apply(next);
+					});
+				}
+
+				mql.addEventListener("change", function () {
+					if ((root.dataset.themePref || "system") === "system") {
+						apply("system");
+					}
+				});
+
+				var button = document.getElementById("menu-toggle");
+				var mobileNav = document.getElementById("mobile-nav");
+				if (button && mobileNav) {
+					button.addEventListener("click", function () {
+						var open = mobileNav.classList.toggle("open");
+						button.setAttribute("aria-expanded", String(open));
+						button.setAttribute(
+							"aria-label",
+							open ? "关闭菜单" : "打开菜单",
+						);
+					});
+				}
+			})();
+		</script>
+	</body>
+</html>

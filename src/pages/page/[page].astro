@@ -1,0 +1,47 @@
+---
+import Pagination from "@/components/Pagination.astro";
+import PostCard from "@/components/PostCard.astro";
+import Sidebar from "@/components/Sidebar.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getPosts, type Post } from "@/utils/posts";
+
+export async function getStaticPaths() {
+	const all = await getPosts();
+	const perPage = 10;
+	const totalPages = Math.ceil(all.length / perPage);
+	const paths = [];
+	for (let page = 2; page <= totalPages; page++) {
+		paths.push({
+			params: { page: String(page) },
+			props: {
+				page,
+				totalPages,
+				posts: all.slice((page - 1) * perPage, page * perPage),
+				all,
+			},
+		});
+	}
+	return paths;
+}
+
+interface Props {
+	page: number;
+	totalPages: number;
+	posts: Post[];
+	all: Post[];
+}
+
+const { page, totalPages, posts, all } = Astro.props;
+---
+
+<BaseLayout title={`第 ${page} 页`}>
+	<div class="layout">
+		<div class="content">
+			<ul class="post-list">
+				{posts.map((post) => <PostCard post={post} />)}
+			</ul>
+			<Pagination current={page} total={totalPages} />
+		</div>
+		<Sidebar posts={all} />
+	</div>
+</BaseLayout>

@@ -1,0 +1,22 @@
+---
+import { siteConfig } from "@/config";
+
+const year = new Date().getFullYear();
+const range =
+	siteConfig.footer.since === year
+		? `${year}`
+		: `${siteConfig.footer.since}–${year}`;
+---
+
+<footer class="site-footer">
+	<div class="footer-inner">
+		<span>
+			© {range} {siteConfig.author} · {siteConfig.footer.license}
+		</span>
+		<span>
+			Powered by <a href="https://astro.build/" target="_blank" rel="noopener">Astro</a>
+			· 版式参考
+			<a href="https://blog.ichr.me/" target="_blank" rel="noopener">ChrAlpha's Blog</a>
+		</span>
+	</div>
+</footer>

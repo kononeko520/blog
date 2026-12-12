@@ -1,32 +1,21 @@
-import rss, { type RSSFeedItem } from "@astrojs/rss";
-import { getSortedPosts } from "@utils/content-utils";
-import { formatDateI18nWithTime } from "@utils/date-utils";
-import { renderFeedEntries } from "@utils/feed-utils";
+import rss from "@astrojs/rss";
 import type { APIContext } from "astro";
-import { siteConfig } from "@/config";
-import pkg from "../../package.json";
+import { siteConfig } from "../config";
+import { getPosts, postUrl } from "../utils/posts";
 
-export const prerender = true;
-
-export async function GET(context: APIContext): Promise<Response> {
-	const includeContent = (siteConfig.feed?.contentMode ?? "full") === "full";
-	const blog = await getSortedPosts();
-	const entries = await renderFeedEntries(blog, { includeContent });
-	const feedItems: RSSFeedItem[] = entries.map((entry) => ({
-		title: entry.title,
-		pubDate: entry.published,
-		description: entry.description,
-		link: entry.link,
-		...(includeContent ? { content: entry.content } : {}),
-	}));
+export async function GET(context: APIContext) {
+	const posts = await getPosts();
 	return rss({
 		title: siteConfig.title,
-		description: siteConfig.subtitle || "No description",
-		site: context.site ?? "https://firefly.cuteleaf.cn",
-		customData: `<templateTheme>Firefly</templateTheme>
-		<templateThemeVersion>${pkg.version}</templateThemeVersion>
-		<templateThemeUrl>https://github.com/CuteLeaf/Firefly</templateThemeUrl>
-		<lastBuildDate>${formatDateI18nWithTime(new Date())}</lastBuildDate>`,
-		items: feedItems,
+		description: siteConfig.description,
+		site: context.site ?? siteConfig.url,
+		items: posts.map((post) => ({
+			title: post.data.title,
+			description: post.data.description,
+			pubDate: post.data.published,
+			link: postUrl(post),
+			categories: [post.data.category, ...post.data.tags],
+		})),
+		customData: "<language>zh-cn</language>",
 	});
 }

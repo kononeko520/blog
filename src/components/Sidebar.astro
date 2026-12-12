@@ -1,0 +1,39 @@
+---
+import { siteConfig } from "@/config";
+import type { Post } from "@/utils/posts";
+import { collectCategories, collectTags, countWords, formatWords } from "@/utils/posts";
+
+interface Props {
+	posts: Post[];
+}
+const { posts } = Astro.props;
+const tagCount = collectTags(posts).length;
+const categoryCount = collectCategories(posts).length;
+const words = formatWords(countWords(posts));
+---
+
+<aside class="sidebar" aria-label="站点信息">
+	<div class="profile">
+		<h2 class="name">{siteConfig.author}</h2>
+		<p class="bio">{siteConfig.bio}</p>
+		<div class="handles">
+			{
+				siteConfig.handles.map((handle) => (
+					<a
+						href={handle.href}
+						target={handle.href.startsWith("http") ? "_blank" : undefined}
+						rel={handle.href.startsWith("http") ? "noopener" : undefined}
+					>
+						{handle.label}
+					</a>
+				))
+			}
+		</div>
+		<div class="stats">
+			<span><b>{posts.length}</b>文章</span>
+			<span><b>{tagCount}</b>标签</span>
+			<span><b>{categoryCount}</b>分类</span>
+			<span><b>{words}</b>字</span>
+		</div>
+	</div>
+</aside>
